@@ -35,8 +35,8 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 </section>
 <div class="sectionhead"><h3>01 // LIVE KPI MONITOR</h3><span>STARTSTANDEN & TARGETS</span></div>
 <section class="grid" id="kpis">
- <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // SINT ANNA</span><span class="symbol">✳</span></div><div class="value">103 <em>/ 150</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:68.7%"></i></div><div class="under"><span>68.7% COMPLETE</span><span>JAN TARGET</span></div></article>
- <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // AREND</span><span class="symbol">✳</span></div><div class="value">33 <em>/ 80</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:41.25%"></i></div><div class="under"><span>41.3% COMPLETE</span><span>JAN TARGET</span></div></article>
+ <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // SINT ANNA</span><span class="symbol">✳</span></div><div class="value">103 <em>/ 150</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% NEW REVIEWS</span><span>JAN TARGET</span></div></article>
+ <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // AREND</span><span class="symbol">✳</span></div><div class="value">33 <em>/ 80</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% NEW REVIEWS</span><span>JAN TARGET</span></div></article>
  <article class="card"><div class="cardtop"><span>NEW MEMBERS // JANUARI</span><span class="symbol">＋</span></div><div class="value">0 <em>/ 20</em></div><p class="desc">20 nieuwe members te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% COMPLETE</span><span>JAN TARGET</span></div></article>
  <article class="card"><div class="cardtop"><span>NEW MEMBERS // Q1</span><span class="symbol">⌁</span></div><div class="value">0 <em>/ 40</em></div><p class="desc">40 nieuwe members te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% COMPLETE</span><span>Q1 TARGET</span></div></article>
 </section>
@@ -62,9 +62,9 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 <footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>INTERNAL USE ONLY · V1.0</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
 </div>
 <script>
-const campaign={reviewsSint:{current:103,target:150},reviewsArend:{current:33,target:80},membersJan:{current:0,target:20},membersQ1:{current:0,target:40}};
-const pct=(a,b)=>Math.max(0,Math.min(100,a/b*100));
-const overall=(pct(campaign.reviewsSint.current,campaign.reviewsSint.target)+pct(campaign.reviewsArend.current,campaign.reviewsArend.target)+pct(campaign.membersJan.current,campaign.membersJan.target)+pct(campaign.membersQ1.current,campaign.membersQ1.target))/4;
+const campaign={reviewsSint:{current:103,start:103,target:150},reviewsArend:{current:33,start:33,target:80},membersJan:{current:0,start:0,target:20},membersQ1:{current:0,start:0,target:40}};
+const pct=(a,start,b)=>Math.max(0,Math.min(100,(a-start)/(b-start)*100));
+const overall=(pct(campaign.reviewsSint.current,campaign.reviewsSint.start,campaign.reviewsSint.target)+pct(campaign.reviewsArend.current,campaign.reviewsArend.start,campaign.reviewsArend.target)+pct(campaign.membersJan.current,campaign.membersJan.start,campaign.membersJan.target)+pct(campaign.membersQ1.current,campaign.membersQ1.start,campaign.membersQ1.target))/4;
 document.getElementById('overall').textContent=Math.round(overall)+'%';
 document.getElementById('van').style.left=overall+'%';
 document.getElementById('route-line').setAttribute('stroke-dasharray',overall+' '+(100-overall));
