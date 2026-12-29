@@ -27,13 +27,13 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 <div class="wrap">
 <header>
  <div class="brand"><div class="mark">G</div><div><div class="eyebrow">Grow Studio // Operations</div><h1>MISSION CONTROL</h1></div></div>
- <div class="topright"><div class="live"><i class="dot"></i> SYSTEM ONLINE</div><div id="clock">--:--:-- // NL</div><div>OPERATION GS-2027-Q1</div></div>
+ <div class="topright"><div class="live"><i class="dot"></i> MISSION CONTROL</div><div id="clock">--:--:-- // NL</div><div>OPERATION GS-2027-Q1</div></div>
 </header>
 <section class="hero">
  <div><div class="kicker">● ACTIVE CAMPAIGN // JAN — MAR 2027</div><h2>ROAD TO<br><span>BARCELONA.</span></h2><p class="sub">Eén team. Twee locaties. Grote doelen. Elke review en elke nieuwe member brengt ons dichter bij de finish.</p></div>
  <div class="countdown"><div class="label">COUNTDOWN // Q1 DEADLINE</div><div class="timer"><div class="timeunit"><strong id="days">--</strong><small>DAGEN</small></div><div class="timeunit"><strong id="hours">--</strong><small>UREN</small></div><div class="timeunit"><strong id="mins">--</strong><small>MIN</small></div><div class="timeunit"><strong id="secs">--</strong><small>SEC</small></div></div></div>
 </section>
-<div class="sectionhead"><h3>01 // LIVE KPI MONITOR</h3><span>STARTSTANDEN & TARGETS</span></div>
+<div class="sectionhead"><h3>01 // LIVE KPI MONITOR</h3><span id="sync" aria-live="polite">STANDEN LADEN</span></div>
 <section class="grid" id="kpis">
  <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // SINT ANNA</span><span class="symbol">✳</span></div><div class="value">103 <em>/ 150</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% NEW REVIEWS</span><span>JAN TARGET</span></div></article>
  <article class="card"><div class="cardtop"><span>GOOGLE REVIEWS // AREND</span><span class="symbol">✳</span></div><div class="value">33 <em>/ 80</em></div><p class="desc">47 reviews te gaan</p><div class="bar"><i style="width:0%"></i></div><div class="under"><span>0% NEW REVIEWS</span><span>JAN TARGET</span></div></article>
@@ -48,28 +48,72 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
   <span class="pin start">📍</span><span class="pin end">🏁</span><span class="vehicle" id="van">🚐</span>
   <span class="city start">HILVERSUM</span><span class="city end">BARCELONA</span>
  </div>
- <div class="route-foot"><div><strong id="overall">38%</strong><span> missievoortgang</span></div><span>EVERY REP COUNTS. EVERY REVIEW MATTERS.</span></div>
+ <div class="route-foot"><div><strong id="overall">0%</strong><span> missievoortgang</span></div><span>EVERY REP COUNTS. EVERY REVIEW MATTERS.</span></div>
 </section>
 <section class="bottom">
  <div class="panel"><h3>03 // MISSION OBJECTIVES</h3>
-  <div class="goal"><span class="goalicon">★</span><div><strong>Review takeover</strong><p>Sint Annastraat: 150 reviews · Arendstraat: 80 reviews</p></div></div>
+  <div class="goal"><span class="goalicon">★</span><div><strong>Review takeover</strong><p>Uiterlijk 31 januari: Sint Annastraat 150 reviews · Arendstraat 80 reviews</p></div></div>
   <div class="goal"><span class="goalicon">＋</span><div><strong>January recruitment</strong><p>20 nieuwe members inschrijven in januari.</p></div></div>
   <div class="goal"><span class="goalicon">◎</span><div><strong>Q1 recruitment</strong><p>40 nieuwe members in januari, februari en maart.</p></div></div>
   <div class="fallback"><b>BACK-UP SCENARIO:</b> halen we de hoofdtargets net niet, dan mikken we op minimaal 15 nieuwe members in januari, 30+ in Q1 en de reviewtargets uiterlijk eind Q1.</div>
  </div>
- <div class="panel"><h3>04 // TEAM REWARD</h3><div class="reward"><div class="flag">🇪🇸</div><div><strong>Operation Barcelona</strong><p>Een teamweekend in april. Grow betaalt vervoer en verblijf. Eten en drinken zijn voor eigen rekening.</p></div></div><div class="fallback">MAIN OBJECTIVE <b>→ BARCELONA</b><br>BACK-UP <b>→ TEAMWEEKEND IN NEDERLAND</b><br>NO TARGETS <b>→ SURPRISE CHALLENGE</b></div></div>
+ <div class="panel"><h3>04 // TEAM REWARD</h3><div class="reward"><div class="flag">🇪🇸</div><div><strong>Operation Barcelona</strong><p>Een teamweekend in april. Grow betaalt vervoer en verblijf. Eten en drinken zijn voor eigen rekening.</p></div></div><div class="fallback">MAIN OBJECTIVE <b>→ BARCELONA</b><br>BACK-UP <b>→ TEAMWEEKEND IN NEDERLAND</b><br>BACK-UP GEMIST <b>→ SURPRISE CHALLENGE</b></div></div>
 </section>
-<footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>INTERNAL USE ONLY · V1.0</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
+<footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>OPENBAAR · V1.1</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
 </div>
 <script>
-const campaign={reviewsSint:{current:103,start:103,target:150},reviewsArend:{current:33,start:33,target:80},membersJan:{current:0,start:0,target:20},membersQ1:{current:0,start:0,target:40}};
-const pct=(a,start,b)=>Math.max(0,Math.min(100,(a-start)/(b-start)*100));
-const overall=(pct(campaign.reviewsSint.current,campaign.reviewsSint.start,campaign.reviewsSint.target)+pct(campaign.reviewsArend.current,campaign.reviewsArend.start,campaign.reviewsArend.target)+pct(campaign.membersJan.current,campaign.membersJan.start,campaign.membersJan.target)+pct(campaign.membersQ1.current,campaign.membersQ1.start,campaign.membersQ1.target))/4;
-document.getElementById('overall').textContent=Math.round(overall)+'%';
-document.getElementById('van').style.left=overall+'%';
-document.getElementById('route-line').setAttribute('stroke-dasharray',overall+' '+(100-overall));
-document.getElementById('route-status').textContent=overall>=100?'OBJECTIVES COMPLETE':'MISSION PREPARATION';
-function tick(){const now=new Date(),end=new Date('2027-03-31T23:59:59+02:00'),d=Math.max(0,end-now);document.getElementById('clock').textContent=now.toLocaleTimeString('nl-NL',{hour12:false})+' // NL';document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=Math.floor(d%86400000/3600000);document.getElementById('mins').textContent=Math.floor(d%3600000/60000);document.getElementById('secs').textContent=Math.floor(d%60000/1000)}
+const source='https://docs.google.com/spreadsheets/d/1ZNhWBKnMTdSlk2--OHpQ_zFz86WxrhYvc4yaHC4GjZk/gviz/tq?gid=868321510&range=A2:B5&headers=0&tqx=out:json';
+const labels=['Sint Annastraat','Arendstraat','Januari','Q1'];
+const starts=[103,33,0,0];
+const targets=[150,80,20,40];
+const byId=id=>document.getElementById(id);
+function scoresFrom(raw){
+  const payload=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+  const rows=payload.table.rows;
+  if(rows.length!==4) throw Error('Onvolledige standen');
+  const scores=labels.map(label=>{
+    const value=rows.find(row=>row.c[0]?.v===label)?.c[1]?.v;
+    if(!Number.isSafeInteger(value)||value<0) throw Error('Ongeldige stand');
+    return value;
+  });
+  if(scores[3]<scores[2]) throw Error('Q1 mist januari');
+  return scores;
+}
+function render(scores){
+  const percentages=scores.map((n,i)=>Math.max(0,Math.min(100,(n-starts[i])/(targets[i]-starts[i])*100)));
+  document.querySelectorAll('#kpis article').forEach((card,i)=>{
+    const remaining=targets[i]-scores[i];
+    card.querySelector('.value').firstChild.nodeValue=scores[i]+' ';
+    card.querySelector('.desc').textContent=remaining<=0?'Doel behaald!':remaining+' '+(i<2?(remaining===1?'review':'reviews'):(remaining===1?'nieuwe member':'nieuwe members'))+' te gaan';
+    card.querySelector('.bar i').style.width=percentages[i]+'%';
+    card.querySelector('.under span').textContent=+percentages[i].toFixed(1)+'% COMPLETE';
+  });
+  const overall=percentages.reduce((a,b)=>a+b,0)/4;
+  byId('overall').textContent=Math.round(overall)+'%';
+  byId('van').style.left=overall+'%';
+  byId('route-line').setAttribute('stroke-dasharray',overall+' '+(100-overall));
+  byId('route-status').textContent=overall===100?'4/4 DOELSTANDEN BEREIKT':'ROAD TO BARCELONA';
+}
+let last='';
+async function sync(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(source+'&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal});
+    if(!response.ok) throw Error('Google Sheets');
+    render(scoresFrom(await response.text()));
+    last=new Date().toLocaleTimeString('nl-NL',{timeZone:'Europe/Amsterdam'});
+    byId('sync').textContent='SHEETS • '+last;
+    byId('updated').textContent='STAND OPGEHAALD OM '+last;
+  }catch{
+    byId('sync').textContent=last?'OFFLINE • '+last:'STARTSTAND • OFFLINE';
+    byId('updated').textContent='Controleer toegang en scores • Q1 inclusief januari';
+  }finally{clearTimeout(timeout)}
+}
+render(starts);
+sync();
+setInterval(sync,60000);
+function tick(){const now=new Date(),end=new Date('2027-03-31T23:59:59+02:00'),d=Math.max(0,end-now);document.getElementById('clock').textContent=now.toLocaleTimeString('nl-NL',{hour12:false,timeZone:'Europe/Amsterdam'})+' // NL';document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=Math.floor(d%86400000/3600000);document.getElementById('mins').textContent=Math.floor(d%3600000/60000);document.getElementById('secs').textContent=Math.floor(d%60000/1000)}
 tick();setInterval(tick,1000);
 </script>
 </body></html>
