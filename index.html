@@ -21,9 +21,27 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;bo
 footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;padding-top:13px;border-top:1px solid var(--line);font:9px ui-monospace,monospace;color:#698277;letter-spacing:.1em}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.countdown{max-width:450px}}
 @media(max-width:520px){.wrap{width:calc(100% - 22px);padding-top:16px}header{align-items:flex-start}.topright{font-size:9px}.hero{padding-top:26px}.hero h2{font-size:39px}.grid{gap:8px}.card{padding:13px}.value{font-size:29px}.timer{gap:10px}.timeunit strong{font-size:23px}.routebox{padding:14px}.sectionhead{margin-top:20px}footer{font-size:8px}}
+@media (min-width: 900px) and (orientation: landscape) {
+  body {display:grid;place-items:center;background:#030907}
+  body:before {display:none}
+  .lab {position:relative;width:min(100vw,190vh);height:min(100vh,62.5vw);background:var(--room,none) center/100% 100% no-repeat}
+  .screen {
+    position:absolute;inset:5.05% 9.11% 25.02% 9.11%;
+    overflow:auto;scrollbar-width:thin;scrollbar-color:#407960 #07110f;
+    background:radial-gradient(ellipse at 75% -10%,#173b2e 0,transparent 38%),linear-gradient(145deg,#07110f,#081512 55%,#0b1714);
+    box-shadow:inset 0 0 20px #63f2b21c,0 0 5px #63f2b2;
+    border:1px solid #95ffbd;
+  }
+  .screen:focus-visible {outline:2px solid var(--lime)}
+  .screen .wrap {padding-top:18px}
+  @media(max-width:1500px){.screen .wrap{zoom:.84}}
+  @media(max-width:1150px){.screen .wrap{zoom:.75}}
+}
 </style>
+<link rel="stylesheet" href="lab.css" media="(min-width:900px) and (orientation: landscape)">
 </head>
 <body>
+<div class="lab"><main class="screen" tabindex="0" aria-label="Grow Mission Control">
 <div class="wrap">
 <header>
  <div class="brand"><div class="mark">G</div><div><div class="eyebrow">Grow Studio // Operations</div><h1>MISSION CONTROL</h1></div></div>
@@ -61,6 +79,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 </section>
 <footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>OPENBAAR · V1.1</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
 </div>
+</main></div>
 <script>
 const source='https://docs.google.com/spreadsheets/d/1ZNhWBKnMTdSlk2--OHpQ_zFz86WxrhYvc4yaHC4GjZk/gviz/tq?gid=868321510&range=A2:B5&headers=0&tqx=out:json';
 const labels=['Sint Annastraat','Arendstraat','Januari','Q1'];
