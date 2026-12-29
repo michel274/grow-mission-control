@@ -38,8 +38,58 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
   @media(max-width:1500px){.screen .wrap{zoom:.84}}
   @media(max-width:1150px){.screen .wrap{zoom:.75}}
 }
+/* Compact lab: keep the side equipment and scale the team independently. */
+@media (max-width:899.98px), (orientation:portrait) {
+  body{min-height:0;background:#030907}
+  body:before{display:none}
+  .lab{--edge:5vw;--base:min(20vw,14dvh);position:relative;height:100vh;height:100dvh;overflow:hidden;
+    background:var(--room) center top / 100% 42vw no-repeat}
+  .lab:before,.lab:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--edge);
+    background:var(--room) 4% center / auto 100% no-repeat}
+  .lab:after{left:auto;right:0;background-position:96% center}
+  .team{position:absolute;z-index:1;inset:auto 0 0;height:var(--base);
+    background:#030907 var(--room) 5% bottom / max(100vw,calc(var(--base)*9.78)) calc(var(--base)*5.5) no-repeat}
+  .screen{position:absolute;inset:2vw var(--edge) var(--base);overflow:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:#407960 #07110f;border:1px solid #93f6b9;
+    box-shadow:0 0 9px #57ffae99,inset 0 0 14px #63f2b211;
+    background:radial-gradient(ellipse at 75% -10%,#173b2e,transparent 42%),#071410}
+  .wrap{width:calc(100% - 18px);padding:10px 0 15px}
+  header{padding-bottom:7px;gap:4px;align-items:center}
+  .brand{gap:6px}.mark{width:27px;height:27px;font-size:14px;flex-shrink:0}
+  h1{font-size:clamp(11px,3.3vw,16px);letter-spacing:.04em}
+  .eyebrow,.topright{font-size:8px;letter-spacing:0}
+  .hero{padding:10px 0 0;gap:9px}
+  .hero h2{font-size:clamp(20px,6.1vw,36px);margin:4px 0 6px}
+  .hero h2 br{display:none}.hero h2 span:before{content:" "}
+  .kicker,.countdown .label{font-size:9px;letter-spacing:.05em}
+  .sub{font-size:11px;line-height:1.35}
+  .countdown{padding:6px 9px;max-width:none}
+  .timer{margin:2px 0 0;justify-content:space-between;gap:3px}
+  .timeunit strong{font-size:19px;display:inline;margin-right:3px}
+  .timeunit small{font-size:8px;letter-spacing:0}
+  .sectionhead{margin:12px 0 6px;gap:4px}
+  .sectionhead h3,.panel h3{font-size:10px;letter-spacing:.04em}
+  .sectionhead span,.route-meta{font-size:9px;letter-spacing:0;text-align:right}
+  .grid,.bottom{gap:6px}.card{padding:8px}
+  .cardtop{font-size:9px;letter-spacing:0;min-height:22px;line-height:1.2}
+  .symbol{font-size:11px}.value{font-size:24px;margin:2px 0}.value em{font-size:13px}
+  .desc{font-size:11px;margin-bottom:6px;gap:0 6px}
+  .under{font-size:8px;margin-top:5px;flex-wrap:wrap;gap:2px}
+  .routebox,.panel{padding:9px}.route-meta span:first-child{text-align:left}
+  .route{height:74px;margin:2px 10px 0}.vehicle{font-size:21px}
+  .route-foot{margin:0;gap:5px}.route-foot strong{font-size:17px}
+  .route-foot span{font-size:9px}.route-foot>span{text-align:right;max-width:47%}
+  footer{flex-wrap:wrap;font-size:8px;gap:5px;margin-top:10px}
+}
+@media (max-width:360px){.mark,.symbol{display:none}.card{padding:6px}.desc{font-size:10px}}
+@media (max-width:899px) and (orientation:landscape){
+  .lab{--edge:6vw;--base:19dvh}
+  .hero{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(4,1fr)}
+  .hero h2{font-size:3.1vw}.team{background-size:110% 115dvh}
+}
+@media (min-width:600px) and (orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
-<link rel="stylesheet" href="lab.css" media="(min-width:900px) and (orientation: landscape)">
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <div class="lab"><main class="screen" tabindex="0" aria-label="Grow Mission Control">
@@ -80,8 +130,15 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 </section>
 <footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>OPENBAAR · V1.1</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
 </div>
-</main></div>
+</main><div class="team" aria-hidden="true"></div></div>
 <script>
+if(window.self===window.top && location.search==='?preview=phone' && innerWidth>900){
+  const phone=document.createElement('iframe');
+  phone.title='Mobiele weergave';
+  phone.src='./';
+  phone.style.cssText='display:block;width:390px;height:min(844px,100dvh);margin:auto;border:0';
+  document.body.replaceChildren(phone);
+}else{
 const source='https://docs.google.com/spreadsheets/d/1ZNhWBKnMTdSlk2--OHpQ_zFz86WxrhYvc4yaHC4GjZk/gviz/tq?gid=868321510&range=A2:B5&headers=0&tqx=out:json';
 const labels=['Sint Annastraat','Arendstraat','Januari','Q1'];
 const starts=[103,33,0,0];
@@ -138,5 +195,6 @@ sync();
 setInterval(sync,60000);
 function tick(){const now=new Date(),end=new Date('2027-03-31T23:59:59+02:00'),d=Math.max(0,end-now);document.getElementById('clock').textContent=now.toLocaleTimeString('nl-NL',{hour12:false,timeZone:'Europe/Amsterdam'})+' // NL';document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=Math.floor(d%86400000/3600000);document.getElementById('mins').textContent=Math.floor(d%3600000/60000);document.getElementById('secs').textContent=Math.floor(d%60000/1000)}
 tick();setInterval(tick,1000);
+}
 </script>
 </body></html>
