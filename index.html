@@ -90,6 +90,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 @media (min-width:600px) and (orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="route.css">
 </head>
 <body>
 <div class="lab"><main class="screen" tabindex="0" aria-label="Grow Mission Control">
@@ -113,8 +114,8 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 <section class="routebox">
  <div class="route-meta"><span>TEAM TRANSPORT // LIVE PROGRESS</span><span id="route-status">MISSION PREPARATION</span></div>
  <div class="route">
-  <svg viewBox="0 0 1000 126" preserveAspectRatio="none" aria-hidden="true"><path class="routepath" d="M8 57 C130 10 190 108 310 57 S500 10 610 57 S800 105 992 57"/><path class="routeprogress" id="route-line" d="M8 57 C130 10 190 108 310 57 S500 10 610 57 S800 105 992 57" pathLength="100" stroke-dasharray="0 100"/></svg>
-  <span class="pin start">📍</span><span class="pin end">🏁</span><span class="vehicle" id="van">🚐</span>
+  <div class="track"><svg viewBox="0 0 1000 126" preserveAspectRatio="none" aria-hidden="true"><path class="routepath" d="M0 87 C110 91 135 70 220 79 S335 102 430 84 S520 73 640 86 S720 75 805 81 S912 97 1000 87"/><path class="routeprogress" id="route-line" d="M0 87 C110 91 135 70 220 79 S335 102 430 84 S520 73 640 86 S720 75 805 81 S912 97 1000 87" pathLength="100" stroke-dasharray="0 100"/></svg>
+  <span class="pin start"></span><span class="pin end"></span><button class="vehicle" id="van" aria-label="Bekijk het Grow-team in de dubbeldekker" title="Bekijk de teambus" aria-haspopup="dialog"></button></div>
   <span class="city start">HILVERSUM</span><span class="city end">BARCELONA</span>
  </div>
  <div class="route-foot"><div><strong id="overall">0%</strong><span> missievoortgang</span></div><span>EVERY REP COUNTS. EVERY REVIEW MATTERS.</span></div>
@@ -130,7 +131,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 </section>
 <footer><span>GROW STUDIO PERSONAL TRAINING // HILVERSUM</span><span>OPENBAAR · V1.1</span><span id="updated">DATA: INITIAL BASELINE</span></footer>
 </div>
-</main><div class="team" aria-hidden="true"></div></div>
+<dialog id="coach" aria-label="Grow teambus"><form method="dialog">GROW // ROAD TO BARCELONA<button>Sluiten ×</button></form><div class="bus-photo" role="img" aria-label="De trainers in een rode Londense dubbeldekker"></div></dialog></main><div class="team" aria-hidden="true"></div></div>
 <script>
 if(window.self===window.top && location.search==='?preview=phone' && innerWidth>900){
   const phone=document.createElement('iframe');
@@ -170,8 +171,11 @@ function render(scores){
   });
   const overall=percentages.reduce((a,b)=>a+b,0)/4;
   byId('overall').textContent=Math.round(overall)+'%';
-  byId('van').style.left=overall+'%';
-  byId('route-line').setAttribute('stroke-dasharray',overall+' '+(100-overall));
+  const line=byId('route-line');
+  const pos=line.getPointAtLength(line.getTotalLength()*overall/100);
+  byId('van').style.left=pos.x/10+'%';
+  byId('van').style.top=pos.y/126*100+'%';
+  line.style.strokeDasharray=overall+' 100';
   byId('route-status').textContent=overall===100?'4/4 DOELSTANDEN BEREIKT':'ROAD TO BARCELONA';
 }
 let last='';
@@ -190,6 +194,8 @@ async function sync(){
     byId('updated').textContent='Controleer toegang en scores • Q1 inclusief januari';
   }finally{clearTimeout(timeout)}
 }
+byId('van').onclick=()=>byId('coach').showModal();
+byId('coach').onclick=e=>{if(e.target===byId('coach')) byId('coach').close()};
 render(starts);
 sync();
 setInterval(sync,60000);
