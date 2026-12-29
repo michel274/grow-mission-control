@@ -89,7 +89,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 }
 @media (min-width:600px) and (orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=team-bus">
 <link rel="stylesheet" href="route.css">
 </head>
 <body>
@@ -136,7 +136,7 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;paddi
 if(window.self===window.top && location.search==='?preview=phone' && innerWidth>900){
   const phone=document.createElement('iframe');
   phone.title='Mobiele weergave';
-  phone.src='./';
+  phone.src='./?v=team-bus';
   phone.style.cssText='display:block;width:390px;height:min(844px,100dvh);margin:auto;border:0';
   document.body.replaceChildren(phone);
 }else{
